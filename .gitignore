@@ -1,0 +1,18 @@
+
+# macOS
+.DS_Store
+
+# Env
+.env
+
+# Docker volumes (lokal)
+data/
+volumes/
+
+# Python/Node cache (falls genutzt)
+__pycache__/
+node_modules/
+
+# Editor
+.vscode/
+.idea/

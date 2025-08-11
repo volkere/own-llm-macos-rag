@@ -1,0 +1,39 @@
+
+version: "3.8"
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    ports:
+      - "${QDRANT_PORT}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:latest
+    container_name: openwebui
+    ports:
+      - "${OPENWEBUI_PORT}:8080"
+    environment:
+      # Ollama (nativ auf macOS)
+      OLLAMA_BASE_URL: "http://host.docker.internal:${OLLAMA_PORT}"
+      # RAG / Vector DB
+      VECTOR_DB: "qdrant"
+      QDRANT_URL: "http://qdrant:6333"
+      # Default-Modelle (kannst du in der UI ändern)
+      DEFAULT_MODELS: "${OWUI_DEFAULT_MODEL}"
+      EMBEDDING_MODEL: "${OWUI_EMBEDDING_MODEL}"
+      # Optionale Security-Hinweise:
+      # CORS_ALLOW_ORIGIN: "http://localhost:${OPENWEBUI_PORT}"
+    depends_on:
+      - qdrant
+    volumes:
+      - openwebui_data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:
+  openwebui_data:
+
